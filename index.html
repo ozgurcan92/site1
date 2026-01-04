@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ben Kimim?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <button id="geceBtn">🌙 Gece Modu</button>
+    <nav class="menu">
+        <a href="#hakkimda">Hakkimda</a>
+        <a href="#ilgi">İlgi Alanlarim</a>
+        <a href="#hedef">Hedeflerim</a>
+    </nav>
+    <button id="muzikBtn">🎵 Müziği Başlat</button>
+
+    <audio id="muzik" src="muzik.mp3"></audio>
+
+    <div class="kutu">
+        <h1>Merhaba</h1>
+        <p>Ben Özgür, Bu site benim için denemeeeqw.</p>
+    </div>
+
+    <div class="kutu" id="hakkimda">
+        <h2>Hakkimda</h2>
+        <p>
+            Benim adim Özgür, Özgürcan ŞEN 10.Sinif Yazilim öğrencisiyim
+            Kendimi geliştirmeye çalisiyorum
+
+        </p>
+    </div>
+
+    <div class="kutu" id="ilgi">
+        <h2>İlgi Alanlarim</h2>
+        <ul>
+            <li>Oyun</li>
+            <li>Müzik</li>
+            <li>abimle kavgaetmek</li>
+        </ul>
+    </div>
+
+    <div class="kutu" id="hedef">
+        <h2>Hedeflerim</h2>
+        <p>
+            İleride yazilim mühendisliği okumak istiyorum.
+        </p>
+    </div>
+    <script>
+        const btn = document.getElementById("geceBtn");
+
+        // Sayfa açılırken
+        if (localStorage.getItem("geceModu") === "acik") {
+            document.body.classList.add("gece");
+            btn.textContent = "☀️ Gündüz Modu";
+        } else {
+            btn.textContent = "🌙 Gece Modu";
+        }
+
+        btn.onclick = function () {
+            document.body.classList.toggle("gece");
+
+            if (document.body.classList.contains("gece")) {
+                localStorage.setItem("geceModu", "acik");
+                btn.textContent = "☀️ Gündüz Modu";
+            } else {
+                localStorage.setItem("geceModu", "kapali");
+                btn.textContent = "🌙 Gece Modu";
+            }
+        };
+        const muzik = document.getElementById("muzik");
+        const muzikBtn = document.getElementById("muzikBtn");
+
+        muzikBtn.onclick = function () {
+            if (muzik.paused) {
+                muzik.play();
+                muzikBtn.textContent = "⏸ Müziği Durdur";
+            } else {
+                muzik.pause();
+                muzikBtn.textContent = "🎵 Müziği Başlat";
+            }
+        };
+
+    </script>
+
+
+
+</body>
+
+</html>

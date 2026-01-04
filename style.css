@@ -1,0 +1,167 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #667eea, #764ba2, #6b8dd6);
+    background-size: 400% 400%;
+    animation: arkaplan 10s ease infinite;
+}
+
+
+.kutu {
+    background-color: white;
+    width: 70%;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: gel 1s ease;
+    transition: transform 0.3s ease;
+}
+
+.kutu:hover {
+    transform: scale(1.03);
+}
+
+
+
+
+h1,
+h2 {
+    color: #333;
+}
+
+p,
+li {
+    color: #555;
+    font-size: 18px;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+@keyframes gel {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arkaplan {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .kutu {
+        width: 90%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    p,
+    li {
+        font-size: 16px;
+    }
+
+}
+
+#geceBtn {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 10000;
+}
+
+
+body.gece {
+    background: #121212;
+}
+
+body.gece .kutu {
+    background-color: #1e1e1e;
+}
+
+body.gece h1,
+body.gece h2,
+body.gece p,
+body.gece li {
+    color: #e0e0e0;
+}
+
+.menu {
+    position: sticky;
+    top: 60px;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    text-align: center;
+    z-index: 10;
+}
+
+.menu a {
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #333;
+}
+
+.menu a:hover {
+    color: #667eea;
+}
+
+/* Gece modu menü */
+body.gece .menu {
+    background-color: #1e1e1e;
+}
+
+body.gece .menu a {
+    color: #eee;
+}
+
+.kutu {
+    scroll-margin-top: 100px;
+}
+
+.kutu:target {
+    animation: gel 0.8s ease;
+    box-shadow: 0 0 25px rgba(102, 126, 234, 0.6);
+}
+
+#muzikBtn {
+    position: fixed;
+    top: 130px;
+    right: 20px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    background-color: #667eea;
+    color: white;
+    cursor: pointer;
+    z-index: 10000;
+}
